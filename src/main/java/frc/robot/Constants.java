@@ -21,6 +21,22 @@ public class Constants {
     public interface Hopper {
         static final int HOPPER_MOTOR_ID = 5; //change as needed
         public static final int HOPPER_MOTOR_CURRENT_LIMIT = 40;
+
+        public static final double RETRACTED_POSITION = 0.0;
+        public static final double EXTENDED_POSITION = 10.0;
+        public static final double POSITION_TOLERANCE = 2.0; // widened from 0.5 to absorb normal settling error
+
+        public static final double COAST_HOMING_DURATION_SEC = 1.0; // widened from 1.5 — give the spring more time to fully return
+
+        public static final double SPRING_FEEDFORWARD_VOLTS_PER_ROTATION = 2.0; // TODO — extra holding volts scaled by current extension, approximates the return spring's increasing force
+
+        public static final double STALL_CURRENT_THRESHOLD_AMPS = 30.0;
+        public static final double STALL_VELOCITY_THRESHOLD_RPS = 0.5;
+        public static final double STALL_DEBOUNCE_SEC = 0.25;
+
+        public static final double MOTION_MAGIC_CRUISE_VELOCITY = 30.0; // rot/s
+        public static final double MOTION_MAGIC_ACCELERATION = 60.0; // rot/s^2
+
     }
     public interface Shooter {
         static final int SHOOTER_MOTOR_ID = 6; //change as needed
