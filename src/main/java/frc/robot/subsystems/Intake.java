@@ -18,7 +18,7 @@ public class Intake extends SubsystemBase{
         //create config object 
         TalonFXConfiguration intakeConfig = new TalonFXConfiguration();
 
-        intakeMotor = new TalonFX(Constants.Intake.INTAKE_MOTOR_CURRENT_LIMIT, canbus);
+        intakeMotor = new TalonFX(Constants.Intake.INTAKE_MOTOR_ID, canbus);
 
         intakeConfig.MotorOutput.NeutralMode = NeutralModeValue.Coast;
         intakeConfig.MotorOutput.Inverted = InvertedValue.CounterClockwise_Positive;

@@ -18,7 +18,7 @@ public class Belt extends SubsystemBase{
         //create config object 
         TalonFXConfiguration beltConfig = new TalonFXConfiguration();
 
-        beltMotor = new TalonFX(Constants.Belt.BELT_MOTOR_CURRENT_LIMIT, canbus);
+        beltMotor = new TalonFX(Constants.Belt.BELT_MOTOR_ID, canbus);
         beltConfig.MotorOutput.NeutralMode = NeutralModeValue.Coast;
         beltConfig.MotorOutput.Inverted = InvertedValue.CounterClockwise_Positive;
         beltMotor.getConfigurator().apply(beltConfig);

@@ -11,15 +11,15 @@ public class Constants {
     }
 
     public interface Intake {
-        static final int INTAKE_MOTOR_ID = 5; //change as needed
+        static final int INTAKE_MOTOR_ID = 13; // TODO confirm in Phoenix Tuner X (0-12 are used by swerve)
         public static final int INTAKE_MOTOR_CURRENT_LIMIT = 40;
     }
     public interface Belt {
-        static final int BELT_MOTOR_ID = 5; //change as needed
+        static final int BELT_MOTOR_ID = 14; // TODO confirm in Phoenix Tuner X (0-12 are used by swerve)
         public static final int BELT_MOTOR_CURRENT_LIMIT = 40;
     }
     public interface Hopper {
-        static final int HOPPER_MOTOR_ID = 5; //change as needed
+        static final int HOPPER_MOTOR_ID = 15; // TODO confirm in Phoenix Tuner X (0-12 are used by swerve)
         public static final int HOPPER_MOTOR_CURRENT_LIMIT = 40;
 
         public static final double RETRACTED_POSITION = 0.0;
@@ -39,7 +39,7 @@ public class Constants {
 
     }
     public interface Shooter {
-        static final int SHOOTER_MOTOR_ID = 6; //change as needed
+        static final int SHOOTER_MOTOR_ID = 16; // TODO confirm in Phoenix Tuner X (0-12 are used by swerve)
         //static final String CANBUS = "rio"; --changed to TunerConstants.kCANBus
         public static final int SHOOTER_MOTOR_CURRENT_LIMIT = 40;
     }

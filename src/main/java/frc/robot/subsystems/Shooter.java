@@ -18,7 +18,7 @@ public class Shooter extends SubsystemBase{
         //create config object 
         TalonFXConfiguration shooterConfig = new TalonFXConfiguration();
 
-        shooterMotor = new TalonFX(Constants.Shooter.SHOOTER_MOTOR_CURRENT_LIMIT, canbus);
+        shooterMotor = new TalonFX(Constants.Shooter.SHOOTER_MOTOR_ID, canbus);
         shooterConfig.MotorOutput.NeutralMode = NeutralModeValue.Coast;
         shooterConfig.MotorOutput.Inverted = InvertedValue.CounterClockwise_Positive;
         shooterMotor.getConfigurator().apply(shooterConfig);
