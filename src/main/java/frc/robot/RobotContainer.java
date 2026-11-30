@@ -5,6 +5,8 @@
 package frc.robot;
 
 import static edu.wpi.first.units.Units.*;
+import edu.wpi.first.math.geometry.Translation2d;
+import edu.wpi.first.math.util.Units;
 
 import com.ctre.phoenix6.swerve.SwerveModule.DriveRequestType;
 import com.ctre.phoenix6.swerve.SwerveRequest;
@@ -19,7 +21,7 @@ import edu.wpi.first.wpilibj2.command.InstantCommand;
 
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.CommandSwerveDrivetrain;
-import frc.robot.subsystems.Hopper.HopperStates;
+
 import frc.robot.subsystems.Belt.BeltStates;
 import frc.robot.subsystems.Shooter.ShooterStates;
 import frc.robot.subsystems.Intake.IntakeStates;
@@ -91,7 +93,9 @@ public class RobotContainer {
 
         // Hopper
         driver.leftBumper().onTrue(
-            new InstantCommand(() -> Robot.getBelt().setBelt(BeltStates.OUT), Robot.getBelt())
+            new InstantCommand(() -> Robot.getHopper().extend(), Robot.getHopper())
+        ).onFalse(
+            new InstantCommand(() -> Robot.getHopper().retract(), Robot.getHopper())
         );
 
         // Intake
@@ -108,25 +112,27 @@ public class RobotContainer {
             new InstantCommand(() -> Robot.getShooter().setShooter(ShooterStates.OFF), Robot.getShooter())
         );
     }
-
     public Command getAutonomousCommand() {
-        // Simple drive forward auton
         final var idle = new SwerveRequest.Idle();
+        final double targetMeters = Units.feetToMeters(8.0); // 2.4384 m
+
+        final Translation2d[] start = new Translation2d[1];
+
         return Commands.sequence(
-            // Reset our field centric heading to match the robot
-            // facing away from our alliance station wall (0 deg).
+            // field centric
             drivetrain.runOnce(() -> drivetrain.seedFieldCentric(Rotation2d.kZero)),
-            // Then slowly drive forward (away from us) for 5 seconds.
+            // remember where we started
+            drivetrain.runOnce(() -> start[0] = drivetrain.getState().Pose.getTranslation()),
+            // drive forward 8 ft 10 sec timeout
             drivetrain.applyRequest(() ->
                 drive.withVelocityX(0.5)
                     .withVelocityY(0)
                     .withRotationalRate(0)
             )
-            .withTimeout(6.6),
-            // Finally idle for the rest of auton
+            .until(() -> drivetrain.getState().Pose.getTranslation().getDistance(start[0]) >= targetMeters)
+            .withTimeout(10.0),
+            // idle for rest of auto
             drivetrain.applyRequest(() -> idle)
         );
-
-
     }
 }
