@@ -16,7 +16,6 @@ import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.RobotModeTriggers;
-import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine.Direction;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
 
 import frc.robot.generated.TunerConstants;
@@ -40,7 +39,6 @@ public class RobotContainer {
     private final Telemetry logger = new Telemetry(MaxSpeed);
 
     private final CommandXboxController driver = new CommandXboxController(Constants.Controllers.DRIVER_PORT);
-    private final CommandXboxController operator = new CommandXboxController(Constants.Controllers.OPERATOR_PORT);
 
     public final CommandSwerveDrivetrain drivetrain = TunerConstants.createDrivetrain();
 
@@ -72,18 +70,13 @@ public class RobotContainer {
             point.withModuleDirection(new Rotation2d(-driver.getLeftY(), -driver.getLeftX()))
         ));
 
-        // Run SysId routines when holding back/start and X/Y.
-        // Note that each routine should be run exactly once in a single log.
-        driver.back().and(driver.y()).whileTrue(drivetrain.sysIdDynamic(Direction.kForward));
-        driver.back().and(driver.x()).whileTrue(drivetrain.sysIdDynamic(Direction.kReverse));
-        driver.start().and(driver.y()).whileTrue(drivetrain.sysIdQuasistatic(Direction.kForward));
-        driver.start().and(driver.x()).whileTrue(drivetrain.sysIdQuasistatic(Direction.kReverse));
+        // Reset field-centric: point the robot away from the driver, press Start.
+        // After this, stick forward = away from the driver no matter which way the robot faces.
+        driver.start().onTrue(drivetrain.runOnce(drivetrain::seedFieldCentric));
 
-        // Reset the field-centric heading on left bumper press.
-        //driver.start().onTrue(drivetrain.runOnce(drivetrain::seedFieldCentric)); to be modified for potential change
         drivetrain.registerTelemetry(logger::telemeterize);
 
-        // Operator controls
+        // Mechanism controls (driver)
         // Belt
         driver.rightBumper().onTrue(
             new InstantCommand(() -> Robot.getBelt().setBelt(BeltStates.IN), Robot.getBelt())
