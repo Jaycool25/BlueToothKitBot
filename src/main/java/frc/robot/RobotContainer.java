@@ -17,6 +17,7 @@ import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.RobotModeTriggers;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.CommandSwerveDrivetrain;
@@ -51,11 +52,15 @@ public class RobotContainer {
         // and Y is defined as to the left according to WPILib convention.
         drivetrain.setDefaultCommand(
             // Drivetrain will execute this command periodically
-            drivetrain.applyRequest(() ->
-                drive.withVelocityX(-driver.getLeftY() * MaxSpeed) // Drive forward with negative Y (forward)
+            drivetrain.applyRequest(() -> {
+                double rotationRate = -driver.getRightX() * MaxAngularRate; // Drive counterclockwise with negative X (left)
+                // Debug: compare with Swerve/MeasuredOmegaDegPerSec (see Telemetry.publishSwerveDebug)
+                SmartDashboard.putNumber("Swerve/RightStickX", driver.getRightX());
+                SmartDashboard.putNumber("Swerve/CommandedOmegaDegPerSec", Math.toDegrees(rotationRate));
+                return drive.withVelocityX(-driver.getLeftY() * MaxSpeed) // Drive forward with negative Y (forward)
                     .withVelocityY(-driver.getLeftX() * MaxSpeed) // Drive left with negative X (left)
-                    .withRotationalRate(-driver.getRightX() * MaxAngularRate) // Drive counterclockwise with negative X (left),
-            )
+                    .withRotationalRate(rotationRate);
+            })
         );
 
         // Idle while the robot is disabled. This ensures the configured
@@ -65,10 +70,15 @@ public class RobotContainer {
             drivetrain.applyRequest(() -> idle).ignoringDisable(true)
         );
 
-        driver.a().whileTrue(drivetrain.applyRequest(() -> brake));
-        driver.b().whileTrue(drivetrain.applyRequest(() ->
+        // A/B mean something else in Test mode (see SwerveTestMode), so only use them outside Test.
+        final var notTest = RobotModeTriggers.test().negate();
+        driver.a().and(notTest).whileTrue(drivetrain.applyRequest(() -> brake));
+        driver.b().and(notTest).whileTrue(drivetrain.applyRequest(() ->
             point.withModuleDirection(new Rotation2d(-driver.getLeftY(), -driver.getLeftX()))
         ));
+
+        // Swerve checks for Test mode (robot on blocks): see SwerveTestMode for the button list.
+        SwerveTestMode.configure(driver, drivetrain);
 
         // Reset field-centric: point the robot away from the driver, press Start.
         // After this, stick forward = away from the driver no matter which way the robot faces.

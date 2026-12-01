@@ -34,9 +34,12 @@ public class Telemetry {
 
         /* Set up the module state Mechanism2d telemetry */
         for (int i = 0; i < 4; ++i) {
-            SmartDashboard.putData("Module " + i, m_moduleMechanisms[i]);
+            SmartDashboard.putData("Module " + MODULE_NAMES[i], m_moduleMechanisms[i]);
         }
     }
+
+    /* Module order matches TunerConstants.createDrivetrain(): FL, FR, BL, BR */
+    private static final String[] MODULE_NAMES = {"FL", "FR", "BL", "BR"};
 
     /* What to publish over networktables for telemetry */
     private final NetworkTableInstance inst = NetworkTableInstance.getDefault();
@@ -118,5 +121,52 @@ public class Telemetry {
             m_moduleDirections[i].setAngle(state.ModuleStates[i].angle);
             m_moduleSpeeds[i].setLength(state.ModuleStates[i].speedMetersPerSecond / (2 * MaxSpeed));
         }
+
+        publishSwerveDebug(state);
+    }
+
+    /**
+     * Human-readable swerve debugging under "Swerve/" in SmartDashboard/Elastic.
+     *
+     * How to use: put the robot on blocks, hold the right stick to rotate, and watch:
+     *  - Swerve/<module>/AngleErrorDeg  -> should stay near 0. A big number = that module points the wrong way.
+     *  - Swerve/<module>/SpeedErrorMps  -> should stay near 0. A big number = that module's wheel spins the wrong way / too slow.
+     *  - Swerve/<module>/Fighting       -> true when either error is large. The module(s) showing true are the problem.
+     *  - Swerve/MeasuredOmegaDegPerSec vs Swerve/CommandedOmegaDegPerSec (published from RobotContainer) should match.
+     */
+    private void publishSwerveDebug(SwerveDriveState state) {
+        for (int i = 0; i < 4; ++i) {
+            SwerveModuleState actual = state.ModuleStates[i];
+            SwerveModuleState target = state.ModuleTargets[i];
+            String key = "Swerve/" + MODULE_NAMES[i] + "/";
+
+            double actualDeg = actual.angle.getDegrees();
+            double targetDeg = target.angle.getDegrees();
+            double targetSpeed = target.speedMetersPerSecond;
+
+            // Pointing 180 deg away while spinning backwards is the same thing, so fold that case out.
+            double errorDeg = wrapDegrees(targetDeg - actualDeg);
+            if (Math.abs(errorDeg) > 90) {
+                errorDeg = wrapDegrees(errorDeg + 180);
+                targetSpeed = -targetSpeed;
+            }
+            double speedError = targetSpeed - actual.speedMetersPerSecond;
+
+            SmartDashboard.putNumber(key + "TargetAngleDeg", targetDeg);
+            SmartDashboard.putNumber(key + "ActualAngleDeg", actualDeg);
+            SmartDashboard.putNumber(key + "AngleErrorDeg", errorDeg);
+            SmartDashboard.putNumber(key + "TargetSpeedMps", targetSpeed);
+            SmartDashboard.putNumber(key + "ActualSpeedMps", actual.speedMetersPerSecond);
+            SmartDashboard.putNumber(key + "SpeedErrorMps", speedError);
+            SmartDashboard.putBoolean(key + "Fighting",
+                Math.abs(errorDeg) > 15 || Math.abs(speedError) > 0.5 * Math.max(0.3, Math.abs(targetSpeed)));
+        }
+
+        SmartDashboard.putNumber("Swerve/HeadingDeg", state.Pose.getRotation().getDegrees());
+        SmartDashboard.putNumber("Swerve/MeasuredOmegaDegPerSec", Math.toDegrees(state.Speeds.omegaRadiansPerSecond));
+    }
+
+    private static double wrapDegrees(double deg) {
+        return Math.IEEEremainder(deg, 360.0);
     }
 }
