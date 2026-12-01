@@ -23,6 +23,7 @@ import frc.robot.subsystems.CommandSwerveDrivetrain;
  *   B          Wheels turn to the "spin" pose, an O / diamond (checks module positions)
  *   X          Spin slowly counterclockwise in place (the move that was fighting)
  *   Y          Drive slowly forward, robot-relative
+ *   Back       All wheels point to the robot's LEFT (checks steering direction isn't mirrored)
  *   D-pad up   Spin ONLY Front Left wheel forward
  *   D-pad right  Spin ONLY Front Right wheel forward
  *   D-pad down   Spin ONLY Back Right wheel forward
@@ -39,7 +40,7 @@ public final class SwerveTestMode {
     private static final int FL = 0, FR = 1, BL = 2, BR = 3;
 
     private static final String INSTRUCTIONS =
-        "ON BLOCKS. Hold: A=wheels straight, B=spin pose, X=spin slowly CCW, Y=forward slowly, "
+        "ON BLOCKS. Hold: A=wheels straight, B=spin pose, X=spin slowly CCW, Y=forward slowly, Back=wheels point LEFT, "
         + "D-pad up=FL only, right=FR only, down=BR only, left=BL only";
 
     private SwerveTestMode() {}
@@ -72,6 +73,11 @@ public final class SwerveTestMode {
             "Y: forward slowly",
             "All 4 wheels point forward and roll toward the robot's front.");
 
+        bind(test.and(controller.back()), drivetrain, ModuleTestRequest.pointLeft(),
+            "Back: wheels point LEFT",
+            "All 4 wheels turn to point toward the robot's LEFT side. If they point RIGHT, steering is mirrored (CW-positive): "
+            + "straight looks fine but spinning fights and B makes an X instead of an O.");
+
         bind(test.and(controller.povUp()), drivetrain, ModuleTestRequest.single(FL),
             "D-pad up: FRONT LEFT only",
             "Only the FRONT LEFT wheel spins, rolling forward. If a different wheel moves, the IDs for FL are wrong.");
@@ -102,7 +108,7 @@ public final class SwerveTestMode {
 
     /** Sends a fixed angle/speed to each module, bypassing the normal chassis math. */
     private static final class ModuleTestRequest implements SwerveRequest {
-        private enum Mode { STRAIGHT, SPIN_POSE, SINGLE }
+        private enum Mode { STRAIGHT, SPIN_POSE, SINGLE, LEFT }
 
         private final Mode mode;
         private final int onlyModule;
@@ -116,6 +122,7 @@ public final class SwerveTestMode {
 
         static ModuleTestRequest straight() { return new ModuleTestRequest(Mode.STRAIGHT, -1); }
         static ModuleTestRequest spinPose() { return new ModuleTestRequest(Mode.SPIN_POSE, -1); }
+        static ModuleTestRequest pointLeft() { return new ModuleTestRequest(Mode.LEFT, -1); }
         static ModuleTestRequest single(int module) { return new ModuleTestRequest(Mode.SINGLE, module); }
 
         @Override
@@ -127,6 +134,7 @@ public final class SwerveTestMode {
                         parameters.moduleLocations[i].getAngle().plus(Rotation2d.fromDegrees(90)));
                     case SINGLE -> new SwerveModuleState(i == onlyModule ? TEST_DRIVE_MPS : 0, Rotation2d.kZero);
                     case STRAIGHT -> new SwerveModuleState(0, Rotation2d.kZero);
+                    case LEFT -> new SwerveModuleState(0, Rotation2d.fromDegrees(90));
                 };
                 modules[i].apply(moduleRequest.withState(state));
             }
