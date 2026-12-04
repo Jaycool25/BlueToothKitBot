@@ -27,7 +27,7 @@ import frc.robot.subsystems.Shooter.ShooterStates;
 import frc.robot.subsystems.Intake.IntakeStates;
 
 public class RobotContainer {
-    private double MaxSpeed = 0.5 * TunerConstants.kSpeedAt12Volts.in(MetersPerSecond); // kSpeedAt12Volts desired top speed
+    private double MaxSpeed = 0.85 * TunerConstants.kSpeedAt12Volts.in(MetersPerSecond); // kSpeedAt12Volts desired top speed
     private double MaxAngularRate = 0.9 * RotationsPerSecond.of(0.75).in(RadiansPerSecond); // 3/4 of a rotation per second max angular velocity
 
     /* Setting up bindings for necessary control of the swerve drive platform */
@@ -117,7 +117,7 @@ public class RobotContainer {
     }
     public Command getAutonomousCommand() {
         final var idle = new SwerveRequest.Idle();
-        final double targetMeters = Units.feetToMeters(6.54166); // 2.4384 m
+        final double targetMeters = Units.feetToMeters(6.04166); // 2.4384 m
 
         final Translation2d[] start = new Translation2d[1];
 
