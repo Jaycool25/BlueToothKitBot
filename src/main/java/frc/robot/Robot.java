@@ -9,7 +9,9 @@ import com.ctre.phoenix6.HootAutoReplay;
 import edu.wpi.first.wpilibj.TimedRobot;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
+
 import frc.robot.subsystems.Hopper;
+import frc.robot.subsystems.HopperTwo;
 import frc.robot.subsystems.Belt;
 import frc.robot.subsystems.Intake;
 import frc.robot.subsystems.Shooter;
@@ -19,6 +21,7 @@ public class Robot extends TimedRobot {
 
     private final RobotContainer m_robotContainer;
     private static Hopper hopper;
+    private static HopperTwo hopperTwo;
     private static Belt belt;
     private static Intake intake;
     private static Shooter shooter;
@@ -32,6 +35,7 @@ public class Robot extends TimedRobot {
         m_robotContainer = new RobotContainer();
 
         hopper = new Hopper();
+        hopperTwo = new HopperTwo();
         belt = new Belt();
         intake = new Intake();
         shooter = new Shooter();
@@ -98,6 +102,11 @@ public class Robot extends TimedRobot {
     if (hopper == null) {
         hopper = new Hopper();
     } return hopper; }
+
+    public static HopperTwo getHopperTwo() {
+    if (hopperTwo == null) {
+        hopperTwo = new HopperTwo();
+    } return hopperTwo; }
         
 
     public static Belt getBelt() {

@@ -14,8 +14,8 @@ import frc.robot.generated.TunerConstants;
 
 public class Hopper extends SubsystemBase {
     // motor rotations from retracted position. 
-    private static final double EXTENDED_POSITION = 10.0;
-    private static final double RETRACTED_POSITION = 0.0;
+    private static final double EXTENDED_POSITION = frc.robot.Constants.Hopper.EXTENDED_POSITION;
+    private static final double RETRACTED_POSITION = frc.robot.Constants.Hopper.RETRACTED_POSITION;
 
     private final TalonFX hopperMotor;
     private final MotionMagicVoltage positionRequest = new MotionMagicVoltage(0);

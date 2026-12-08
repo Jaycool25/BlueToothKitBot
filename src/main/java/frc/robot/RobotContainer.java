@@ -94,11 +94,27 @@ public class RobotContainer {
             new InstantCommand(() -> Robot.getBelt().setBelt(BeltStates.OFF), Robot.getBelt())
         );
 
+        /*Sorry, the autonomous mode "drifting" may not be fixed today depending on our priorities. 
+        * If we get around to adding out robot attachments, I premade basic subsystem control, including the hopper:
+            * -Hopper.java and HopperTwo.java are practically identical besides the motor ID and position values.
+            * -This is in the case of using two hopper motors on each side of the robot.
+            * -You can modularly add or remove the second hopper motor in here if needed. 
+         * 
+         * -This is prototypical, so please tweak motor IDs in Constant.java for all subsystems being used, as
+         * well as position values for the motors, and keybinds. We are using a single CANBus, so simply remove the resistor, and
+         * extend the wire to the other motors.
+         */
         // Hopper
         driver.leftBumper().onTrue(
-            new InstantCommand(() -> Robot.getHopper().extend(), Robot.getHopper())
+            Commands.parallel(
+                new InstantCommand(() -> Robot.getHopper().extend(), Robot.getHopper()),
+                new InstantCommand(() -> Robot.getHopperTwo().extend(), Robot.getHopperTwo())
+            )
         ).onFalse(
-            new InstantCommand(() -> Robot.getHopper().retract(), Robot.getHopper())
+            Commands.parallel(
+                new InstantCommand(() -> Robot.getHopper().retract(), Robot.getHopper()),
+                new InstantCommand(() -> Robot.getHopperTwo().retract(), Robot.getHopperTwo())
+            )
         );
 
         // Intake
@@ -133,7 +149,7 @@ public class RobotContainer {
                     .withRotationalRate(0)
             )
             .until(() -> drivetrain.getState().Pose.getTranslation().getDistance(start[0]) >= targetMeters)
-            .withTimeout(10.0),
+            .withTimeout(100.0),
             // idle for rest of auto
             drivetrain.applyRequest(() -> idle)
         );

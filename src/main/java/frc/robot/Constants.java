@@ -20,10 +20,15 @@ public class Constants {
     public interface Hopper {
         static final int HOPPER_MOTOR_ID = 15; // TODO confirm in Phoenix Tuner X (0-12 are used by swerve)
         public static final int HOPPER_MOTOR_CURRENT_LIMIT = 40;
-
         public static final double RETRACTED_POSITION = 0.0;
         public static final double EXTENDED_POSITION = 10.0;
-        public static final double POSITION_TOLERANCE = 2.0; // widened from 0.5 to absorb normal settling error
+        public static final double POSITION_TOLERANCE = 2.0;
+
+        static final int HOPPER2_MOTOR_ID = 15; 
+        public static final int HOPPER2_MOTOR_CURRENT_LIMIT = 40;
+        public static final double RETRACTED_POSITION2 = 0.0;
+        public static final double EXTENDED_POSITION2 = 10.0;
+        public static final double POSITION_TOLERANCE2 = 2.0; // widened
 
         public static final double COAST_HOMING_DURATION_SEC = 1.0; // widened from 1.5 — give the spring more time to fully return
 
@@ -37,6 +42,7 @@ public class Constants {
         public static final double MOTION_MAGIC_ACCELERATION = 60.0; // rot/s^2
 
     }
+
     public interface Shooter {
         static final int SHOOTER_MOTOR_ID = 16; // TODO confirm in Phoenix Tuner X (0-12 are used by swerve)
         //static final String CANBUS = "rio"; --changed to TunerConstants.kCANBus
