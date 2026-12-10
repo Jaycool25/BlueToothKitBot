@@ -140,44 +140,44 @@ public class TunerConstants {
     // 3. Verify Drive inversions kInvertLeftSide / kInvertRightSide (Y forward test in Test mode).
     // 4. Re-zero all 4 CANcoder offsets with wheels straight forward (A test in Test mode).
 
-    // Front Left
-    private static final int kFrontLeftDriveMotorId = 3;
-    private static final int kFrontLeftSteerMotorId = 1;
-    private static final int kFrontLeftEncoderId = 10;
-    private static final Angle kFrontLeftEncoderOffset = Rotations.of(-0.085693296875); // negated 11/30: steer direction flipped (was mirrored, CW-positive)
+    // Front Left (was Back Right)
+    private static final int kFrontLeftDriveMotorId = 2;
+    private static final int kFrontLeftSteerMotorId = 7;
+    private static final int kFrontLeftEncoderId = 8;
+    private static final Angle kFrontLeftEncoderOffset = Rotations.of(-0.494628890625);
     private static final boolean kFrontLeftSteerMotorInverted = true;
     private static final boolean kFrontLeftEncoderInverted = false;
 
     private static final Distance kFrontLeftXPos = Inches.of(10.3);
     private static final Distance kFrontLeftYPos = Inches.of(10.8);
 
-    // Front Right
-    private static final int kFrontRightDriveMotorId = 0;
-    private static final int kFrontRightSteerMotorId = 6;
-    private static final int kFrontRightEncoderId = 9;
-    private static final Angle kFrontRightEncoderOffset = Rotations.of(0.21020540625); // negated 11/30: steer direction flipped (was mirrored, CW-positive)
+    // Front Right (was Back Left)
+    private static final int kFrontRightDriveMotorId = 4;
+    private static final int kFrontRightSteerMotorId = 5;
+    private static final int kFrontRightEncoderId = 11;
+    private static final Angle kFrontRightEncoderOffset = Rotations.of(-0.145996109375);
     private static final boolean kFrontRightSteerMotorInverted = true;
     private static final boolean kFrontRightEncoderInverted = false;
 
     private static final Distance kFrontRightXPos = Inches.of(10.3);
     private static final Distance kFrontRightYPos = Inches.of(-10.8);
 
-    // Back Left
-    private static final int kBackLeftDriveMotorId = 4;
-    private static final int kBackLeftSteerMotorId = 5;
-    private static final int kBackLeftEncoderId = 11;
-    private static final Angle kBackLeftEncoderOffset = Rotations.of(0.354003890625); // normalized from -0.645996109375; TODO re-zero on robot
+    // Back Left (was Front Right)
+    private static final int kBackLeftDriveMotorId = 0;
+    private static final int kBackLeftSteerMotorId = 6;
+    private static final int kBackLeftEncoderId = 9;
+    private static final Angle kBackLeftEncoderOffset = Rotations.of(-0.28979459375);
     private static final boolean kBackLeftSteerMotorInverted = true;
     private static final boolean kBackLeftEncoderInverted = false;
 
     private static final Distance kBackLeftXPos = Inches.of(-10.3);
     private static final Distance kBackLeftYPos = Inches.of(10.8);
 
-    // Back Right
-    private static final int kBackRightDriveMotorId = 2;
-    private static final int kBackRightSteerMotorId = 7;
-    private static final int kBackRightEncoderId = 8;
-    private static final Angle kBackRightEncoderOffset = Rotations.of(0.005371109375); // negated 11/30: steer direction flipped (was mirrored, CW-positive)
+    // Back Right (was Front Left)
+    private static final int kBackRightDriveMotorId = 3;
+    private static final int kBackRightSteerMotorId = 1;
+    private static final int kBackRightEncoderId = 10;
+    private static final Angle kBackRightEncoderOffset = Rotations.of(0.414306703125);
     private static final boolean kBackRightSteerMotorInverted = true;
     private static final boolean kBackRightEncoderInverted = false;
 

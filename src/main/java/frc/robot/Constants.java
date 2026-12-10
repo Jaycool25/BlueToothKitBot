@@ -10,8 +10,8 @@ public class Constants {
     }
 
     public static final class IntakeRack {
-        public static final int LEADER_MOTOR_ID = 25;   // TODO confirm CAN ID in Phoenix Tuner X (0-12 are used by swerve)
-        public static final int FOLLOWER_MOTOR_ID = 26; // TODO confirm CAN ID in Phoenix Tuner X (0-12 are used by swerve)
+        public static final int LEADER_MOTOR_ID = 26;   // INTAKE Rack Right
+        public static final int FOLLOWER_MOTOR_ID = 30; // INTAKE Rack Left
         public static final boolean OPPOSE_FOLLOWER = true;
 
         public static final double STATOR_CURRENT_LIMIT_AMPS = 40.0;
@@ -31,7 +31,7 @@ public class Constants {
     }
 
     public static final class IntakeRoller {
-        public static final int MOTOR_ID = 23; // TODO confirm CAN ID in Phoenix Tuner X (0-12 are used by swerve)
+        public static final int MOTOR_ID = 36; // INTAKE Roller (Kraken X44)
 
         // Conservative limits for Kraken X44
         public static final double STATOR_CURRENT_LIMIT_AMPS = 35.0;
