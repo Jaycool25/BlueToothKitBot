@@ -6,6 +6,7 @@ import com.ctre.phoenix6.swerve.SwerveModule.DriveRequestType;
 import com.ctre.phoenix6.swerve.SwerveRequest;
 
 import edu.wpi.first.math.MathUtil;
+import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.util.Units;
@@ -33,6 +34,7 @@ public class RobotContainer {
     // Standard Xbox controller mappings
     private static final double DRIVE_MODE_HOLD_SEC = 1.0; // Hold A for 1.0s to swap Field <-> Robot-Centric
 
+    private static final String KEY_DRIVE_ZERO_FORWARD   = "Drive - Zero Forward";
     private static final String KEY_DRIVE_MAX_TURN_SPEED = "Drive - Max Turn Speed % (0-100, def 80)";
     private static final String KEY_DRIVE_CAP_INTAKE_OUT = "Drive - Cap (Intake Out) % (0-100, def 65)";
     private static final String PREF_DRIVE_MAX_TURN      = "Drive/MaxTurnSpeedPct";
@@ -92,6 +94,7 @@ public class RobotContainer {
         driveCapIntakeOutPct = Preferences.getDouble(PREF_DRIVE_CAP_INTAKE, DEFAULT_DRIVE_CAP_INTAKE);
         SmartDashboard.putNumber(KEY_DRIVE_MAX_TURN_SPEED, driveMaxTurnSpeedPct);
         SmartDashboard.putNumber(KEY_DRIVE_CAP_INTAKE_OUT, driveCapIntakeOutPct);
+        SmartDashboard.putBoolean(KEY_DRIVE_ZERO_FORWARD, false);
 
         autoTargetDistFt = Preferences.getDouble(PREF_AUTO_TARGET_DIST, DEFAULT_AUTO_DIST_FT);
         autoSpeedMps     = Preferences.getDouble(PREF_AUTO_SPEED, DEFAULT_AUTO_SPEED_MPS);
@@ -164,8 +167,8 @@ public class RobotContainer {
         // Swerve checks for Test mode (robot on blocks)
         SwerveTestMode.configure(driver, drivetrain);
 
-        // Start: zero field-centric forward
-        driver.start().onTrue(drivetrain.runOnce(drivetrain::seedFieldCentric));
+        // Menu (Start) button: zero field-centric forward (works even while Disabled)
+        driver.start().onTrue(drivetrain.runOnce(drivetrain::seedFieldCentric).ignoringDisable(true));
 
         drivetrain.registerTelemetry(logger::telemeterize);
 
@@ -212,6 +215,11 @@ public class RobotContainer {
         if (dashAutoTimeout != autoTimeoutSec) {
             autoTimeoutSec = dashAutoTimeout;
             Preferences.setDouble(PREF_AUTO_TIMEOUT, autoTimeoutSec);
+        }
+
+        if (SmartDashboard.getBoolean(KEY_DRIVE_ZERO_FORWARD, false)) {
+            drivetrain.seedFieldCentric();
+            SmartDashboard.putBoolean(KEY_DRIVE_ZERO_FORWARD, false);
         }
 
         if (SmartDashboard.getBoolean(KEY_AUTO_ZERO_DIST, false)) {
@@ -261,6 +269,12 @@ public class RobotContainer {
         SmartDashboard.putString("Drive - Mode", isFieldCentric ? "Field-Centric" : "Robot-Centric");
         SmartDashboard.putNumber("Drive - Mode Hold Sec", driveModeHoldActive ? driveModeHoldTimer.get() : 0.0);
         SmartDashboard.putNumber("Drive - Speed %", driveSpeedPercent);
+        double angleFromForwardDeg = Math.round(
+            drivetrain.getState().Pose.getRotation()
+                .minus(drivetrain.getOperatorForwardDirection())
+                .getDegrees()
+        );
+        SmartDashboard.putNumber("Drive - Angle from Forward (deg)", angleFromForwardDeg);
         double measuredFeet = Units.metersToFeet(
             drivetrain.getState().Pose.getTranslation().getDistance(autoMeasureOrigin)
         );
@@ -274,6 +288,7 @@ public class RobotContainer {
         Preferences.setDouble(PREF_DRIVE_CAP_INTAKE, driveCapIntakeOutPct);
         SmartDashboard.putNumber(KEY_DRIVE_MAX_TURN_SPEED, driveMaxTurnSpeedPct);
         SmartDashboard.putNumber(KEY_DRIVE_CAP_INTAKE_OUT, driveCapIntakeOutPct);
+        SmartDashboard.putBoolean(KEY_DRIVE_ZERO_FORWARD, false);
     }
 
     public void restoreAutoDefaults() {
@@ -302,10 +317,8 @@ public class RobotContainer {
             return drivetrain.applyRequest(() -> idle);
         }
 
-        final var autoDrive = new SwerveRequest.FieldCentricFacingAngle()
-            .withDriveRequestType(DriveRequestType.OpenLoopVoltage);
-        autoDrive.HeadingController.setPID(5.0, 0.0, 0.0);
-        autoDrive.HeadingController.enableContinuousInput(-Math.PI, Math.PI);
+        final var headingPid = new PIDController(5.0, 0.0, 0.0);
+        headingPid.enableContinuousInput(-Math.PI, Math.PI);
 
         final double targetMeters = Units.feetToMeters(autoTargetDistFt);
         final double speedMps = autoSpeedMps;
@@ -314,7 +327,6 @@ public class RobotContainer {
         final Rotation2d[] startHeading = new Rotation2d[1];
 
         return Commands.sequence(
-            drivetrain.runOnce(() -> drivetrain.seedFieldCentric(Rotation2d.kZero)),
             drivetrain.runOnce(() -> {
                 var pose = drivetrain.getState().Pose;
                 start[0] = pose.getTranslation();
@@ -322,9 +334,14 @@ public class RobotContainer {
                 startHeading[0] = pose.getRotation();
             }),
             drivetrain.applyRequest(() ->
-                autoDrive.withVelocityX(speedMps)
+                robotCentricDrive.withVelocityX(speedMps)
                     .withVelocityY(0)
-                    .withTargetDirection(startHeading[0])
+                    .withRotationalRate(
+                        headingPid.calculate(
+                            drivetrain.getState().Pose.getRotation().getRadians(),
+                            startHeading[0].getRadians()
+                        )
+                    )
             )
             .until(() -> drivetrain.getState().Pose.getTranslation().getDistance(start[0]) >= targetMeters)
             .withTimeout(timeoutSec),

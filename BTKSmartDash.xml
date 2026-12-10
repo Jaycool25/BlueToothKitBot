@@ -64,36 +64,43 @@
 	<widget field="Drive - Cap (Intake Out) % (0-100, def 65)" type="Number" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
 		<location x="360" y="155"/>
 	</widget>
+	<widget field="Drive - Angle from Forward (deg)" type="Number" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
+		<location x="360" y="185"/>
+		<property name="Editable" value="false"/>
+	</widget>
+	<widget field="Drive - Zero Forward" type="Boolean" class="edu.wpi.first.smartdashboard.gui.elements.CheckBox">
+		<location x="360" y="215"/>
+	</widget>
 	<widget field="Swerve/HeadingDeg" type="Number" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
-		<location x="360" y="195"/>
-		<property name="Editable" value="false"/>
-	</widget>
-	<widget field="Swerve/CommandedOmegaDegPerSec" type="Number" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
-		<location x="360" y="225"/>
-		<property name="Editable" value="false"/>
-	</widget>
-	<widget field="Swerve/MeasuredOmegaDegPerSec" type="Number" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
 		<location x="360" y="255"/>
 		<property name="Editable" value="false"/>
 	</widget>
+	<widget field="Swerve/CommandedOmegaDegPerSec" type="Number" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
+		<location x="360" y="285"/>
+		<property name="Editable" value="false"/>
+	</widget>
+	<widget field="Swerve/MeasuredOmegaDegPerSec" type="Number" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
+		<location x="360" y="315"/>
+		<property name="Editable" value="false"/>
+	</widget>
 	<widget field="Swerve/FL/Fighting" type="Boolean" class="edu.wpi.first.smartdashboard.gui.elements.BooleanBox">
-		<location x="360" y="295"/>
-	</widget>
-	<widget field="Swerve/FR/Fighting" type="Boolean" class="edu.wpi.first.smartdashboard.gui.elements.BooleanBox">
-		<location x="360" y="325"/>
-	</widget>
-	<widget field="Swerve/BL/Fighting" type="Boolean" class="edu.wpi.first.smartdashboard.gui.elements.BooleanBox">
 		<location x="360" y="355"/>
 	</widget>
-	<widget field="Swerve/BR/Fighting" type="Boolean" class="edu.wpi.first.smartdashboard.gui.elements.BooleanBox">
+	<widget field="Swerve/FR/Fighting" type="Boolean" class="edu.wpi.first.smartdashboard.gui.elements.BooleanBox">
 		<location x="360" y="385"/>
 	</widget>
+	<widget field="Swerve/BL/Fighting" type="Boolean" class="edu.wpi.first.smartdashboard.gui.elements.BooleanBox">
+		<location x="360" y="415"/>
+	</widget>
+	<widget field="Swerve/BR/Fighting" type="Boolean" class="edu.wpi.first.smartdashboard.gui.elements.BooleanBox">
+		<location x="360" y="445"/>
+	</widget>
 	<widget field="Test/Active" type="String" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
-		<location x="360" y="425"/>
+		<location x="360" y="485"/>
 		<property name="Editable" value="false"/>
 	</widget>
 	<widget field="Test/Expect" type="String" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
-		<location x="360" y="455"/>
+		<location x="360" y="515"/>
 		<property name="Editable" value="false"/>
 	</widget>
 
