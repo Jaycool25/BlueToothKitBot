@@ -98,24 +98,34 @@ public class RobotContainer {
     }
     public Command getAutonomousCommand() {
         final var idle = new SwerveRequest.Idle();
-        final double targetMeters = Units.feetToMeters(6.04166); // 2.4384 m
+        final var autoDrive = new SwerveRequest.FieldCentricFacingAngle()
+            .withDriveRequestType(DriveRequestType.OpenLoopVoltage);
+        autoDrive.HeadingController.setPID(5.0, 0.0, 0.0);
+        autoDrive.HeadingController.enableContinuousInput(-Math.PI, Math.PI);
+
+        final double targetMeters = Units.feetToMeters(8.0); // 2.4384 m
 
         final Translation2d[] start = new Translation2d[1];
+        final Rotation2d[] startHeading = new Rotation2d[1];
 
         return Commands.sequence(
-            // field centric
+            // Zero field-centric forward at start of auto
             drivetrain.runOnce(() -> drivetrain.seedFieldCentric(Rotation2d.kZero)),
-            // remember where we started
-            drivetrain.runOnce(() -> start[0] = drivetrain.getState().Pose.getTranslation()),
-            // drive forward 8 ft 10 sec timeout
+            // Remember starting pose and heading
+            drivetrain.runOnce(() -> {
+                var pose = drivetrain.getState().Pose;
+                start[0] = pose.getTranslation();
+                startHeading[0] = pose.getRotation();
+            }),
+            // Drive forward 8 ft while holding heading (10 sec timeout)
             drivetrain.applyRequest(() ->
-                drive.withVelocityX(0.5)
+                autoDrive.withVelocityX(0.75)
                     .withVelocityY(0)
-                    .withRotationalRate(0)
+                    .withTargetDirection(startHeading[0])
             )
             .until(() -> drivetrain.getState().Pose.getTranslation().getDistance(start[0]) >= targetMeters)
-            .withTimeout(100.0),
-            // idle for rest of auto
+            .withTimeout(10.0),
+            // Idle for rest of auto
             drivetrain.applyRequest(() -> idle)
         );
     }

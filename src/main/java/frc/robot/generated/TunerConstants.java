@@ -133,6 +133,13 @@ public class TunerConstants {
             .withDriveFrictionVoltage(kDriveFrictionVoltage);
 
 
+    // TODO ON-ROBOT SWERVE CHECKLIST (use Test mode / SwerveTestMode + Phoenix Tuner X):
+    // 1. Verify each corner's Drive ID, Steer ID, and CANcoder ID (D-pad in Test mode).
+    //    Note: tuner-project.json had mismatched CANcoder names ("Front Right" on FL, "Back Left" on FR, "Front Left" on BR).
+    // 2. Verify Steer/Encoder inversions (Back button 45-deg test in Test mode).
+    // 3. Verify Drive inversions kInvertLeftSide / kInvertRightSide (Y forward test in Test mode).
+    // 4. Re-zero all 4 CANcoder offsets with wheels straight forward (A test in Test mode).
+
     // Front Left
     private static final int kFrontLeftDriveMotorId = 3;
     private static final int kFrontLeftSteerMotorId = 1;
@@ -159,7 +166,7 @@ public class TunerConstants {
     private static final int kBackLeftDriveMotorId = 4;
     private static final int kBackLeftSteerMotorId = 5;
     private static final int kBackLeftEncoderId = 11;
-    private static final Angle kBackLeftEncoderOffset = Rotations.of(-0.645996109375); // negated 11/30: steer direction flipped (was mirrored, CW-positive)
+    private static final Angle kBackLeftEncoderOffset = Rotations.of(0.354003890625); // normalized from -0.645996109375; TODO re-zero on robot
     private static final boolean kBackLeftSteerMotorInverted = true;
     private static final boolean kBackLeftEncoderInverted = false;
 
