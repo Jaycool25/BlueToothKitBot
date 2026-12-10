@@ -149,6 +149,10 @@ public class IntakeRack extends SubsystemBase {
         return Math.abs(getPositionRot() - targetPositionRot) <= Constants.IntakeRack.POSITION_TOLERANCE_ROT;
     }
 
+    public boolean isExtended() {
+        return connected && Math.abs(targetPositionRot - Constants.IntakeRack.RETRACTED_POSITION_ROT) > 0.01;
+    }
+
     public void restoreDefaults() {
         extendedTargetRot = Constants.IntakeRack.EXTENDED_POSITION_ROT;
         statorCurrentLimitAmps = Constants.IntakeRack.STATOR_CURRENT_LIMIT_AMPS;

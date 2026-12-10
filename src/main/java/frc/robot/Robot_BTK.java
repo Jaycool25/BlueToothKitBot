@@ -2,7 +2,7 @@
 // Open Source Software; you can modify and/or share it under the terms of
 // the WPILib BSD license file in the root directory of this project.
 
-// Version: R3-01
+// Version: R3-02
 package frc.robot;
 
 import com.ctre.phoenix6.HootAutoReplay;
@@ -13,7 +13,7 @@ import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
 
 public class Robot_BTK extends TimedRobot {
-    public static final String CODE_VERSION = "R3-01";
+    public static final String CODE_VERSION = "R3-02";
     private static final String ROBOT_NAME = "BlueToothKitBot (BTK)";
     private static final String KEY_RESTORE_DEFAULTS = "System - Restore Defaults";
 
@@ -37,8 +37,10 @@ public class Robot_BTK extends TimedRobot {
     public void robotPeriodic() {
         m_timeAndJoystickReplay.update();
         CommandScheduler.getInstance().run();
+        m_robotContainer.periodic();
 
         if (SmartDashboard.getBoolean(KEY_RESTORE_DEFAULTS, false)) {
+            m_robotContainer.restoreDriveDefaults();
             m_robotContainer.intakeRack.restoreDefaults();
             m_robotContainer.intakeRoller.restoreDefaults();
             SmartDashboard.putBoolean(KEY_RESTORE_DEFAULTS, false);

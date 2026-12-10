@@ -17,41 +17,67 @@
 		<location x="20" y="95"/>
 	</widget>
 
+	<static-widget class="edu.wpi.first.smartdashboard.gui.elements.Label">
+		<location x="20" y="140"/>
+		<property name="Text" value="=== AUTO ==="/>
+	</static-widget>
+	<widget field="Auto - Mode" type="String Chooser" class="edu.wpi.first.smartdashboard.gui.elements.Chooser">
+		<location x="20" y="165"/>
+	</widget>
+
 	<!-- Column 2: Drive / Swerve -->
 	<static-widget class="edu.wpi.first.smartdashboard.gui.elements.Label">
 		<location x="360" y="10"/>
 		<property name="Text" value="=== DRIVE / SWERVE ==="/>
 	</static-widget>
-	<widget field="Swerve/HeadingDeg" type="Number" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
+	<widget field="Drive - Mode" type="String" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
 		<location x="360" y="35"/>
 		<property name="Editable" value="false"/>
 	</widget>
-	<widget field="Swerve/CommandedOmegaDegPerSec" type="Number" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
+	<widget field="Drive - Mode Hold Sec" type="Number" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
 		<location x="360" y="65"/>
 		<property name="Editable" value="false"/>
 	</widget>
-	<widget field="Swerve/MeasuredOmegaDegPerSec" type="Number" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
+	<widget field="Drive - Speed %" type="Number" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
 		<location x="360" y="95"/>
 		<property name="Editable" value="false"/>
 	</widget>
+	<widget field="Drive - Max Turn Speed % (0-100, def 80)" type="Number" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
+		<location x="360" y="125"/>
+	</widget>
+	<widget field="Drive - Cap (Intake Out) % (0-100, def 65)" type="Number" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
+		<location x="360" y="155"/>
+	</widget>
+	<widget field="Swerve/HeadingDeg" type="Number" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
+		<location x="360" y="195"/>
+		<property name="Editable" value="false"/>
+	</widget>
+	<widget field="Swerve/CommandedOmegaDegPerSec" type="Number" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
+		<location x="360" y="225"/>
+		<property name="Editable" value="false"/>
+	</widget>
+	<widget field="Swerve/MeasuredOmegaDegPerSec" type="Number" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
+		<location x="360" y="255"/>
+		<property name="Editable" value="false"/>
+	</widget>
 	<widget field="Swerve/FL/Fighting" type="Boolean" class="edu.wpi.first.smartdashboard.gui.elements.BooleanBox">
-		<location x="360" y="135"/>
+		<location x="360" y="295"/>
 	</widget>
 	<widget field="Swerve/FR/Fighting" type="Boolean" class="edu.wpi.first.smartdashboard.gui.elements.BooleanBox">
-		<location x="360" y="165"/>
+		<location x="360" y="325"/>
 	</widget>
 	<widget field="Swerve/BL/Fighting" type="Boolean" class="edu.wpi.first.smartdashboard.gui.elements.BooleanBox">
-		<location x="360" y="195"/>
+		<location x="360" y="355"/>
 	</widget>
 	<widget field="Swerve/BR/Fighting" type="Boolean" class="edu.wpi.first.smartdashboard.gui.elements.BooleanBox">
-		<location x="360" y="225"/>
+		<location x="360" y="385"/>
 	</widget>
 	<widget field="Test/Active" type="String" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
-		<location x="360" y="265"/>
+		<location x="360" y="425"/>
 		<property name="Editable" value="false"/>
 	</widget>
 	<widget field="Test/Expect" type="String" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
-		<location x="360" y="295"/>
+		<location x="360" y="455"/>
 		<property name="Editable" value="false"/>
 	</widget>
 
