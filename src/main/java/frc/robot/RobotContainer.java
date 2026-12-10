@@ -30,10 +30,8 @@ public class RobotContainer {
     private static final double MaxSpeed = 0.85 * TunerConstants.kSpeedAt12Volts.in(MetersPerSecond);
     private static final double MaxAngularRate = 0.9 * RotationsPerSecond.of(0.75).in(RadiansPerSecond);
 
-    // Controller mappings (raw button IDs matching ProjectUNK Switch/Xbox layout)
-    private static final int BTN_DRIVE_MODE_HOLD = 1; // A (Xbox) / B (Switch): hold 1.0s to swap Field <-> Robot-Centric
-    private static final int BTN_SPEED_CYCLE     = 3; // X (Xbox) / Y (Switch): cycle 100 -> 75 -> 50 -> 35%
-    private static final double DRIVE_MODE_HOLD_SEC = 1.0;
+    // Standard Xbox controller mappings
+    private static final double DRIVE_MODE_HOLD_SEC = 1.0; // Hold A for 1.0s to swap Field <-> Robot-Centric
 
     private static final String KEY_DRIVE_MAX_TURN_SPEED = "Drive - Max Turn Speed % (0-100, def 80)";
     private static final String KEY_DRIVE_CAP_INTAKE_OUT = "Drive - Cap (Intake Out) % (0-100, def 65)";
@@ -181,8 +179,8 @@ public class RobotContainer {
 
         // Only process Teleop drive mode / speed buttons outside Test mode
         if (!DriverStation.isTest()) {
-            // Button 1 (hold 1.0s): toggle Field-Centric <-> Robot-Centric
-            boolean modeHeld = driver.getHID().getRawButton(BTN_DRIVE_MODE_HOLD);
+            // A button (hold 1.0s): toggle Field-Centric <-> Robot-Centric
+            boolean modeHeld = driver.getHID().getAButton();
             if (modeHeld) {
                 if (!driveModeHoldActive) {
                     driveModeHoldActive = true;
@@ -200,8 +198,8 @@ public class RobotContainer {
                 driveModeHoldTimer.reset();
             }
 
-            // Button 3 (press): cycle speed 100 -> 75 -> 50 -> 35%
-            if (driver.getHID().getRawButtonPressed(BTN_SPEED_CYCLE)) {
+            // X button (press): cycle speed 100 -> 75 -> 50 -> 35%
+            if (driver.getHID().getXButtonPressed()) {
                 driveSpeedPercent = switch (driveSpeedPercent) {
                     case 100 -> 75;
                     case 75  -> 50;
