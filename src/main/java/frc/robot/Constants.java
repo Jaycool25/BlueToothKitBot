@@ -10,24 +10,24 @@ public class Constants {
     }
 
     public interface Intake {
-        static final int INTAKE_MOTOR_ID = 13; // TODO confirm in Phoenix Tuner X (0-12 are used by swerve)
+        static final int INTAKE_MOTOR_ID = 23; // TODO confirm in Phoenix Tuner X (0-12 are used by swerve)
         public static final int INTAKE_MOTOR_CURRENT_LIMIT = 40;
     }
     public interface Belt {
-        static final int BELT_MOTOR_ID = 14; // TODO confirm in Phoenix Tuner X (0-12 are used by swerve)
+        static final int BELT_MOTOR_ID = 24; // TODO confirm in Phoenix Tuner X (0-12 are used by swerve)
         public static final int BELT_MOTOR_CURRENT_LIMIT = 40;
     }
     public interface Hopper {
-        static final int HOPPER_MOTOR_ID = 15; // TODO confirm in Phoenix Tuner X (0-12 are used by swerve)
+        static final int HOPPER_MOTOR_ID = 25; // TODO confirm in Phoenix Tuner X (0-12 are used by swerve)
         public static final int HOPPER_MOTOR_CURRENT_LIMIT = 40;
         public static final double RETRACTED_POSITION = 0.0;
-        public static final double EXTENDED_POSITION = 10.0;
+        public static final double EXTENDED_POSITION = 5.0;
         public static final double POSITION_TOLERANCE = 2.0;
 
-        static final int HOPPER2_MOTOR_ID = 15; 
+        static final int HOPPER2_MOTOR_ID = 26; 
         public static final int HOPPER2_MOTOR_CURRENT_LIMIT = 40;
         public static final double RETRACTED_POSITION2 = 0.0;
-        public static final double EXTENDED_POSITION2 = 10.0;
+        public static final double EXTENDED_POSITION2 = -5.0;
         public static final double POSITION_TOLERANCE2 = 2.0; // widened
 
         public static final double COAST_HOMING_DURATION_SEC = 1.0; // widened from 1.5 — give the spring more time to fully return
@@ -44,7 +44,7 @@ public class Constants {
     }
 
     public interface Shooter {
-        static final int SHOOTER_MOTOR_ID = 16; // TODO confirm in Phoenix Tuner X (0-12 are used by swerve)
+        static final int SHOOTER_MOTOR_ID = 27; // TODO confirm in Phoenix Tuner X (0-12 are used by swerve)
         //static final String CANBUS = "rio"; --changed to TunerConstants.kCANBus
         public static final int SHOOTER_MOTOR_CURRENT_LIMIT = 40;
     }
