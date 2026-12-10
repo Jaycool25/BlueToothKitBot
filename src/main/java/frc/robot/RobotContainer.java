@@ -41,7 +41,18 @@ public class RobotContainer {
     private static final double DEFAULT_DRIVE_CAP_INTAKE = 65.0;
 
     private static final String AUTO_DO_NOTHING = "Do Nothing";
-    private static final String AUTO_DRIVE_8FT  = "Drive Forward 8 ft";
+    private static final String AUTO_DRIVE_8FT  = "Drive Forward";
+
+    private static final String KEY_AUTO_TARGET_DIST_FT = "Auto - Target Distance (ft) (def 8.0)";
+    private static final String KEY_AUTO_SPEED_MPS      = "Auto - Speed (m/s) (def 0.75)";
+    private static final String KEY_AUTO_TIMEOUT_SEC    = "Auto - Timeout Sec (def 10.0)";
+    private static final String KEY_AUTO_ZERO_DIST      = "Auto - Zero Distance";
+    private static final String PREF_AUTO_TARGET_DIST   = "Auto/TargetDistanceFt";
+    private static final String PREF_AUTO_SPEED         = "Auto/SpeedMps";
+    private static final String PREF_AUTO_TIMEOUT       = "Auto/TimeoutSec";
+    private static final double DEFAULT_AUTO_DIST_FT    = 8.0;
+    private static final double DEFAULT_AUTO_SPEED_MPS  = 0.75;
+    private static final double DEFAULT_AUTO_TIMEOUT    = 10.0;
 
     private final SwerveRequest.FieldCentric fieldCentricDrive = new SwerveRequest.FieldCentric()
             .withDriveRequestType(DriveRequestType.OpenLoopVoltage);
@@ -64,6 +75,11 @@ public class RobotContainer {
     private double driveMaxTurnSpeedPct;
     private double driveCapIntakeOutPct;
 
+    private double autoTargetDistFt;
+    private double autoSpeedMps;
+    private double autoTimeoutSec;
+    private Translation2d autoMeasureOrigin = new Translation2d();
+
     private final Timer driveModeHoldTimer = new Timer();
     private boolean driveModeHoldActive = false;
     private boolean hasToggledDriveModeThisHold = false;
@@ -76,6 +92,15 @@ public class RobotContainer {
         driveCapIntakeOutPct = Preferences.getDouble(PREF_DRIVE_CAP_INTAKE, DEFAULT_DRIVE_CAP_INTAKE);
         SmartDashboard.putNumber(KEY_DRIVE_MAX_TURN_SPEED, driveMaxTurnSpeedPct);
         SmartDashboard.putNumber(KEY_DRIVE_CAP_INTAKE_OUT, driveCapIntakeOutPct);
+
+        autoTargetDistFt = Preferences.getDouble(PREF_AUTO_TARGET_DIST, DEFAULT_AUTO_DIST_FT);
+        autoSpeedMps     = Preferences.getDouble(PREF_AUTO_SPEED, DEFAULT_AUTO_SPEED_MPS);
+        autoTimeoutSec   = Preferences.getDouble(PREF_AUTO_TIMEOUT, DEFAULT_AUTO_TIMEOUT);
+        SmartDashboard.putNumber(KEY_AUTO_TARGET_DIST_FT, autoTargetDistFt);
+        SmartDashboard.putNumber(KEY_AUTO_SPEED_MPS, autoSpeedMps);
+        SmartDashboard.putNumber(KEY_AUTO_TIMEOUT_SEC, autoTimeoutSec);
+        SmartDashboard.putBoolean(KEY_AUTO_ZERO_DIST, false);
+        autoMeasureOrigin = drivetrain.getState().Pose.getTranslation();
 
         autoChooser.setDefaultOption(AUTO_DO_NOTHING, AUTO_DO_NOTHING);
         autoChooser.addOption(AUTO_DRIVE_8FT, AUTO_DRIVE_8FT);
@@ -170,6 +195,30 @@ public class RobotContainer {
             Preferences.setDouble(PREF_DRIVE_CAP_INTAKE, driveCapIntakeOutPct);
         }
 
+        // Sync editable auto tuning from SmartDashboard
+        double dashAutoDist = Math.max(0.0, SmartDashboard.getNumber(KEY_AUTO_TARGET_DIST_FT, autoTargetDistFt));
+        if (dashAutoDist != autoTargetDistFt) {
+            autoTargetDistFt = dashAutoDist;
+            Preferences.setDouble(PREF_AUTO_TARGET_DIST, autoTargetDistFt);
+        }
+
+        double dashAutoSpeed = MathUtil.clamp(SmartDashboard.getNumber(KEY_AUTO_SPEED_MPS, autoSpeedMps), 0.1, 3.0);
+        if (dashAutoSpeed != autoSpeedMps) {
+            autoSpeedMps = dashAutoSpeed;
+            Preferences.setDouble(PREF_AUTO_SPEED, autoSpeedMps);
+        }
+
+        double dashAutoTimeout = Math.max(0.5, SmartDashboard.getNumber(KEY_AUTO_TIMEOUT_SEC, autoTimeoutSec));
+        if (dashAutoTimeout != autoTimeoutSec) {
+            autoTimeoutSec = dashAutoTimeout;
+            Preferences.setDouble(PREF_AUTO_TIMEOUT, autoTimeoutSec);
+        }
+
+        if (SmartDashboard.getBoolean(KEY_AUTO_ZERO_DIST, false)) {
+            autoMeasureOrigin = drivetrain.getState().Pose.getTranslation();
+            SmartDashboard.putBoolean(KEY_AUTO_ZERO_DIST, false);
+        }
+
         // Handle 0.3s haptic rumble pulse
         if (rumbleActive && rumbleTimer.get() >= 0.3) {
             driver.getHID().setRumble(RumbleType.kBothRumble, 0.0);
@@ -212,6 +261,10 @@ public class RobotContainer {
         SmartDashboard.putString("Drive - Mode", isFieldCentric ? "Field-Centric" : "Robot-Centric");
         SmartDashboard.putNumber("Drive - Mode Hold Sec", driveModeHoldActive ? driveModeHoldTimer.get() : 0.0);
         SmartDashboard.putNumber("Drive - Speed %", driveSpeedPercent);
+        double measuredFeet = Units.metersToFeet(
+            drivetrain.getState().Pose.getTranslation().getDistance(autoMeasureOrigin)
+        );
+        SmartDashboard.putNumber("Auto - Measured Distance (ft)", measuredFeet);
     }
 
     public void restoreDriveDefaults() {
@@ -223,6 +276,18 @@ public class RobotContainer {
         SmartDashboard.putNumber(KEY_DRIVE_CAP_INTAKE_OUT, driveCapIntakeOutPct);
     }
 
+    public void restoreAutoDefaults() {
+        autoTargetDistFt = DEFAULT_AUTO_DIST_FT;
+        autoSpeedMps = DEFAULT_AUTO_SPEED_MPS;
+        autoTimeoutSec = DEFAULT_AUTO_TIMEOUT;
+        Preferences.setDouble(PREF_AUTO_TARGET_DIST, autoTargetDistFt);
+        Preferences.setDouble(PREF_AUTO_SPEED, autoSpeedMps);
+        Preferences.setDouble(PREF_AUTO_TIMEOUT, autoTimeoutSec);
+        SmartDashboard.putNumber(KEY_AUTO_TARGET_DIST_FT, autoTargetDistFt);
+        SmartDashboard.putNumber(KEY_AUTO_SPEED_MPS, autoSpeedMps);
+        SmartDashboard.putNumber(KEY_AUTO_TIMEOUT_SEC, autoTimeoutSec);
+    }
+
     private void triggerRumble() {
         rumbleActive = true;
         rumbleTimer.restart();
@@ -232,7 +297,8 @@ public class RobotContainer {
     public Command getAutonomousCommand() {
         final var idle = new SwerveRequest.Idle();
 
-        if (AUTO_DO_NOTHING.equals(autoChooser.getSelected())) {
+        String selected = autoChooser.getSelected();
+        if (selected == null || AUTO_DO_NOTHING.equals(selected)) {
             return drivetrain.applyRequest(() -> idle);
         }
 
@@ -241,7 +307,9 @@ public class RobotContainer {
         autoDrive.HeadingController.setPID(5.0, 0.0, 0.0);
         autoDrive.HeadingController.enableContinuousInput(-Math.PI, Math.PI);
 
-        final double targetMeters = Units.feetToMeters(8.0); // 2.4384 m
+        final double targetMeters = Units.feetToMeters(autoTargetDistFt);
+        final double speedMps = autoSpeedMps;
+        final double timeoutSec = autoTimeoutSec;
         final Translation2d[] start = new Translation2d[1];
         final Rotation2d[] startHeading = new Rotation2d[1];
 
@@ -250,15 +318,16 @@ public class RobotContainer {
             drivetrain.runOnce(() -> {
                 var pose = drivetrain.getState().Pose;
                 start[0] = pose.getTranslation();
+                autoMeasureOrigin = start[0];
                 startHeading[0] = pose.getRotation();
             }),
             drivetrain.applyRequest(() ->
-                autoDrive.withVelocityX(0.75)
+                autoDrive.withVelocityX(speedMps)
                     .withVelocityY(0)
                     .withTargetDirection(startHeading[0])
             )
             .until(() -> drivetrain.getState().Pose.getTranslation().getDistance(start[0]) >= targetMeters)
-            .withTimeout(10.0),
+            .withTimeout(timeoutSec),
             drivetrain.applyRequest(() -> idle)
         );
     }

@@ -21,8 +21,24 @@
 		<location x="20" y="140"/>
 		<property name="Text" value="=== AUTO ==="/>
 	</static-widget>
-	<widget field="Auto - Mode" type="String Chooser" class="edu.wpi.first.smartdashboard.gui.elements.Chooser">
+	<widget field="Auto - Target Distance (ft) (def 8.0)" type="Number" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
 		<location x="20" y="165"/>
+	</widget>
+	<widget field="Auto - Speed (m/s) (def 0.75)" type="Number" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
+		<location x="20" y="195"/>
+	</widget>
+	<widget field="Auto - Timeout Sec (def 10.0)" type="Number" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
+		<location x="20" y="225"/>
+	</widget>
+	<widget field="Auto - Zero Distance" type="Boolean" class="edu.wpi.first.smartdashboard.gui.elements.CheckBox">
+		<location x="20" y="255"/>
+	</widget>
+	<widget field="Auto - Measured Distance (ft)" type="Number" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
+		<location x="20" y="285"/>
+		<property name="Editable" value="false"/>
+	</widget>
+	<widget field="Auto - Mode" type="String Chooser" class="edu.wpi.first.smartdashboard.gui.elements.Chooser">
+		<location x="20" y="325"/>
 	</widget>
 
 	<!-- Column 2: Drive / Swerve -->
