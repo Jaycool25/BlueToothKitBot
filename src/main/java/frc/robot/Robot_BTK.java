@@ -2,49 +2,47 @@
 // Open Source Software; you can modify and/or share it under the terms of
 // the WPILib BSD license file in the root directory of this project.
 
+// Version: R2-01
 package frc.robot;
 
 import com.ctre.phoenix6.HootAutoReplay;
 
 import edu.wpi.first.wpilibj.TimedRobot;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
 
-import frc.robot.subsystems.Hopper;
-import frc.robot.subsystems.HopperTwo;
-import frc.robot.subsystems.Belt;
-import frc.robot.subsystems.Intake;
-import frc.robot.subsystems.Shooter;
+public class Robot_BTK extends TimedRobot {
+    public static final String CODE_VERSION = "R2-01";
+    private static final String ROBOT_NAME = "BlueToothKitBot (BTK)";
+    private static final String KEY_RESTORE_DEFAULTS = "System - Restore Defaults";
 
-public class Robot extends TimedRobot {
     private Command m_autonomousCommand;
 
     private final RobotContainer m_robotContainer;
-    private static Hopper hopper;
-    private static HopperTwo hopperTwo;
-    private static Belt belt;
-    private static Intake intake;
-    private static Shooter shooter;
 
     /* log and replay timestamp and joystick data */
     private final HootAutoReplay m_timeAndJoystickReplay = new HootAutoReplay()
         .withTimestampReplay()
         .withJoystickReplay();
 
-    public Robot() {
+    public Robot_BTK() {
         m_robotContainer = new RobotContainer();
-
-        hopper = new Hopper();
-        hopperTwo = new HopperTwo();
-        belt = new Belt();
-        intake = new Intake();
-        shooter = new Shooter();
+        SmartDashboard.putString("System - Robot", ROBOT_NAME);
+        SmartDashboard.putString("System - Code Version", CODE_VERSION);
+        SmartDashboard.putBoolean(KEY_RESTORE_DEFAULTS, false);
     }
 
     @Override
     public void robotPeriodic() {
         m_timeAndJoystickReplay.update();
-        CommandScheduler.getInstance().run(); 
+        CommandScheduler.getInstance().run();
+
+        if (SmartDashboard.getBoolean(KEY_RESTORE_DEFAULTS, false)) {
+            m_robotContainer.intakeRack.restoreDefaults();
+            m_robotContainer.intakeRoller.restoreDefaults();
+            SmartDashboard.putBoolean(KEY_RESTORE_DEFAULTS, false);
+        }
     }
 
     @Override
@@ -97,30 +95,4 @@ public class Robot extends TimedRobot {
 
     @Override
     public void simulationPeriodic() {}
-
-    public static Hopper getHopper() {
-    if (hopper == null) {
-        hopper = new Hopper();
-    } return hopper; }
-
-    public static HopperTwo getHopperTwo() {
-    if (hopperTwo == null) {
-        hopperTwo = new HopperTwo();
-    } return hopperTwo; }
-        
-
-    public static Belt getBelt() {
-    if (belt == null) {
-        belt = new Belt();
-    } return belt; }
-
-    public static Intake getIntake() {
-    if (intake == null) {
-        intake = new Intake();
-    } return intake; }
-
-    public static Shooter getShooter() {
-    if (shooter == null) {
-        shooter = new Shooter();
-    } return shooter; }
 }

@@ -16,15 +16,13 @@ import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.RobotModeTriggers;
-import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.CommandSwerveDrivetrain;
-
-import frc.robot.subsystems.Belt.BeltStates;
-import frc.robot.subsystems.Shooter.ShooterStates;
-import frc.robot.subsystems.Intake.IntakeStates;
+import frc.robot.subsystems.IntakeRack;
+import frc.robot.subsystems.IntakeRoller;
+import frc.robot.subsystems.IntakeRoller.RollerState;
 
 public class RobotContainer {
     private double MaxSpeed = 0.85 * TunerConstants.kSpeedAt12Volts.in(MetersPerSecond); // kSpeedAt12Volts desired top speed
@@ -42,6 +40,8 @@ public class RobotContainer {
     private final CommandXboxController driver = new CommandXboxController(Constants.Controllers.DRIVER_PORT);
 
     public final CommandSwerveDrivetrain drivetrain = TunerConstants.createDrivetrain();
+    public final IntakeRack intakeRack = new IntakeRack();
+    public final IntakeRoller intakeRoller = new IntakeRoller();
 
     public RobotContainer() {
         configureBindings();
@@ -87,49 +87,14 @@ public class RobotContainer {
         drivetrain.registerTelemetry(logger::telemeterize);
 
         // Mechanism controls (driver)
-        // Belt
-        driver.rightBumper().onTrue(
-            new InstantCommand(() -> Robot.getBelt().setBelt(BeltStates.IN), Robot.getBelt())
-        ).onFalse(
-            new InstantCommand(() -> Robot.getBelt().setBelt(BeltStates.OFF), Robot.getBelt())
-        );
+        // Rack-over-bumper intake extension (hold Left Bumper to extend, release to retract)
+        driver.leftBumper()
+            .onTrue(intakeRack.extendCommand())
+            .onFalse(intakeRack.retractCommand());
 
-        /*Sorry, the autonomous mode "drifting" may not be fixed today depending on our priorities. 
-        * If we get around to adding out robot attachments, I premade basic subsystem control, including the hopper:
-            * -Hopper.java and HopperTwo.java are practically identical besides the motor ID and position values.
-            * -This is in the case of using two hopper motors on each side of the robot.
-            * -You can modularly add or remove the second hopper motor in here if needed. 
-         * 
-         * -This is prototypical, so please tweak motor IDs in Constant.java for all subsystems being used, as
-         * well as position values for the motors, and keybinds. We are using a single CANBus, so simply remove the resistor, and
-         * extend the wire to the other motors.
-         */
-        // Hopper
-        driver.leftBumper().onTrue(
-            Commands.parallel(
-                new InstantCommand(() -> Robot.getHopper().extend(), Robot.getHopper()),
-                new InstantCommand(() -> Robot.getHopperTwo().extend(), Robot.getHopperTwo())
-            )
-        ).onFalse(
-            Commands.parallel(
-                new InstantCommand(() -> Robot.getHopper().retract(), Robot.getHopper()),
-                new InstantCommand(() -> Robot.getHopperTwo().retract(), Robot.getHopperTwo())
-            )
-        );
-
-        // Intake
-        driver.rightTrigger().whileTrue(
-            new InstantCommand(() -> Robot.getIntake().setIntake(IntakeStates.IN), Robot.getIntake())
-        ).onFalse(
-            new InstantCommand(() -> Robot.getIntake().setIntake(IntakeStates.OFF), Robot.getIntake())
-        );
-        
-        // Shooter
-        driver.leftTrigger().whileTrue(
-            new InstantCommand(() -> Robot.getShooter().setShooter(ShooterStates.IN), Robot.getShooter())
-        ).onFalse(
-            new InstantCommand(() -> Robot.getShooter().setShooter(ShooterStates.OFF), Robot.getShooter())
-        );
+        // Intake roller (Right Trigger = in, Right Bumper = out/unjam)
+        driver.rightTrigger().whileTrue(intakeRoller.runCommand(RollerState.IN));
+        driver.rightBumper().whileTrue(intakeRoller.runCommand(RollerState.OUT));
     }
     public Command getAutonomousCommand() {
         final var idle = new SwerveRequest.Idle();

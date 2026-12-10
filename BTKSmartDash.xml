@@ -1,0 +1,128 @@
+<xml version="1.0">
+<dashboard>
+	<!-- Column 1: BTK Identifier & System -->
+	<static-widget class="edu.wpi.first.smartdashboard.gui.elements.Label">
+		<location x="20" y="10"/>
+		<property name="Text" value="=== BTK SMARTDASH (BlueToothKitBot) ==="/>
+	</static-widget>
+	<widget field="System - Robot" type="String" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
+		<location x="20" y="35"/>
+		<property name="Editable" value="false"/>
+	</widget>
+	<widget field="System - Code Version" type="String" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
+		<location x="20" y="65"/>
+		<property name="Editable" value="false"/>
+	</widget>
+	<widget field="System - Restore Defaults" type="Boolean" class="edu.wpi.first.smartdashboard.gui.elements.CheckBox">
+		<location x="20" y="95"/>
+	</widget>
+
+	<!-- Column 2: Drive / Swerve -->
+	<static-widget class="edu.wpi.first.smartdashboard.gui.elements.Label">
+		<location x="360" y="10"/>
+		<property name="Text" value="=== DRIVE / SWERVE ==="/>
+	</static-widget>
+	<widget field="Swerve/HeadingDeg" type="Number" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
+		<location x="360" y="35"/>
+		<property name="Editable" value="false"/>
+	</widget>
+	<widget field="Swerve/CommandedOmegaDegPerSec" type="Number" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
+		<location x="360" y="65"/>
+		<property name="Editable" value="false"/>
+	</widget>
+	<widget field="Swerve/MeasuredOmegaDegPerSec" type="Number" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
+		<location x="360" y="95"/>
+		<property name="Editable" value="false"/>
+	</widget>
+	<widget field="Swerve/FL/Fighting" type="Boolean" class="edu.wpi.first.smartdashboard.gui.elements.BooleanBox">
+		<location x="360" y="135"/>
+	</widget>
+	<widget field="Swerve/FR/Fighting" type="Boolean" class="edu.wpi.first.smartdashboard.gui.elements.BooleanBox">
+		<location x="360" y="165"/>
+	</widget>
+	<widget field="Swerve/BL/Fighting" type="Boolean" class="edu.wpi.first.smartdashboard.gui.elements.BooleanBox">
+		<location x="360" y="195"/>
+	</widget>
+	<widget field="Swerve/BR/Fighting" type="Boolean" class="edu.wpi.first.smartdashboard.gui.elements.BooleanBox">
+		<location x="360" y="225"/>
+	</widget>
+	<widget field="Test/Active" type="String" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
+		<location x="360" y="265"/>
+		<property name="Editable" value="false"/>
+	</widget>
+	<widget field="Test/Expect" type="String" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
+		<location x="360" y="295"/>
+		<property name="Editable" value="false"/>
+	</widget>
+
+	<!-- Column 3: Intake In-Out -->
+	<static-widget class="edu.wpi.first.smartdashboard.gui.elements.Label">
+		<location x="720" y="10"/>
+		<property name="Text" value="=== INTAKE IN-OUT ==="/>
+	</static-widget>
+	<widget field="Intake In-Out - Connected" type="Boolean" class="edu.wpi.first.smartdashboard.gui.elements.BooleanBox">
+		<location x="720" y="35"/>
+	</widget>
+	<widget field="Intake In-Out - Leader Connected" type="Boolean" class="edu.wpi.first.smartdashboard.gui.elements.BooleanBox">
+		<location x="720" y="65"/>
+	</widget>
+	<widget field="Intake In-Out - Follower Connected" type="Boolean" class="edu.wpi.first.smartdashboard.gui.elements.BooleanBox">
+		<location x="720" y="95"/>
+	</widget>
+	<widget field="Intake In-Out - Target Rotations (def 5.0)" type="Number" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
+		<location x="720" y="135"/>
+	</widget>
+	<widget field="Intake In-Out - Current Limit Amps (def 40.0)" type="Number" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
+		<location x="720" y="165"/>
+	</widget>
+	<widget field="Intake In-Out - Timeout Sec (def 2.5)" type="Number" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
+		<location x="720" y="195"/>
+	</widget>
+	<widget field="Intake In-Out - State" type="String" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
+		<location x="720" y="235"/>
+		<property name="Editable" value="false"/>
+	</widget>
+	<widget field="Intake In-Out - Position Rot" type="Number" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
+		<location x="720" y="265"/>
+		<property name="Editable" value="false"/>
+	</widget>
+	<widget field="Intake In-Out - At Target" type="Boolean" class="edu.wpi.first.smartdashboard.gui.elements.BooleanBox">
+		<location x="720" y="295"/>
+	</widget>
+	<widget field="Intake In-Out - Fault" type="Boolean" class="edu.wpi.first.smartdashboard.gui.elements.BooleanBox">
+		<location x="720" y="325"/>
+	</widget>
+	<widget field="Intake In-Out - Amps" type="Number" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
+		<location x="720" y="355"/>
+		<property name="Editable" value="false"/>
+	</widget>
+
+	<!-- Column 4: Intake Roller -->
+	<static-widget class="edu.wpi.first.smartdashboard.gui.elements.Label">
+		<location x="1100" y="10"/>
+		<property name="Text" value="=== INTAKE ROLLER ==="/>
+	</static-widget>
+	<widget field="Intake Roller - Connected" type="Boolean" class="edu.wpi.first.smartdashboard.gui.elements.BooleanBox">
+		<location x="1100" y="35"/>
+	</widget>
+	<widget field="Intake Roller - In Speed % (0-100, def 50)" type="Number" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
+		<location x="1100" y="75"/>
+	</widget>
+	<widget field="Intake Roller - Out Speed % (0-100, def 50)" type="Number" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
+		<location x="1100" y="105"/>
+	</widget>
+	<widget field="Intake Roller - Current Limit Amps (def 35.0)" type="Number" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
+		<location x="1100" y="135"/>
+	</widget>
+	<widget field="Intake Roller - State" type="String" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
+		<location x="1100" y="175"/>
+		<property name="Editable" value="false"/>
+	</widget>
+	<widget field="Intake Roller - Amps" type="Number" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
+		<location x="1100" y="205"/>
+		<property name="Editable" value="false"/>
+	</widget>
+</dashboard>
+<live-window>
+</live-window>
+</xml>
